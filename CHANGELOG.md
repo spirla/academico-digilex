@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.6.1 — 2026-12-15
+
+- `passagens-enfam`: rotina automatizada e template para pedidos de ressarcimento de deslocamento em veículo próprio (IN Enfam n. 4/2025, art. 7º), com o script `scripts/gerar_pdf_restituicao.py` (conversão de HEIC, rotação vertical dos cupons, quadros-resumo e PDF único por viagem) e o modelo em `references/template-restituicao-veiculo-proprio.md`, mantendo os dados pessoais fora do plugin.
+- `README.md`: descrição da `passagens-enfam` atualizada e prosa revisada.
+
 ## 3.6.0 — 2026-12-04
 
 - O repositório passa a publicar a apostila "IA no trabalho judicial e acadêmico" em `apostila/`, com `versao.json`. A pasta fica fora dos pacotes.

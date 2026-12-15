@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "plugin_version": "3.6.0",
+  "plugin_version": "3.6.1",
   "inventory_state": "isolated_build_verified",
   "observed_on": "2026-10-16",
   "observed_git_head": "76cf8aa563f315d11b6cbabe258a632db1b4d128",
@@ -161,7 +161,9 @@
     ],
     "passagens-enfam": [
       "skills/passagens-enfam/SKILL.md",
-      "skills/passagens-enfam/agents/openai.yaml"
+      "skills/passagens-enfam/agents/openai.yaml",
+      "skills/passagens-enfam/references/template-restituicao-veiculo-proprio.md",
+      "skills/passagens-enfam/scripts/gerar_pdf_restituicao.py"
     ],
     "configurar-academico": [
       "skills/configurar-academico/SKILL.md",

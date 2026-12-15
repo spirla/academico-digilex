@@ -2,7 +2,7 @@
 
 Plugin de skills para quem escreve trabalho acadêmico em Direito com um assistente de IA: artigo, TCC, dissertação, fichamento de disciplina. Funciona no Claude Code, no Codex, no Antigravity e no Cursor.
 
-O assistente organiza, pesquisa, lê, ficha, analisa, propõe e redige no alcance do que você pedir. A pergunta, o recorte, a interpretação, a tese e a assinatura continuam com você. O plugin existe para que esse trabalho conjunto deixe rastro: de onde veio cada afirmação, o que você decidiu, o que foi só proposta da IA.
+O assistente organiza, pesquisa, lê, ficha, analisa, propõe e redige no alcance do que você pedir. A pergunta, o recorte, a interpretação, a tese e a assinatura continuam com você. O plugin registra de onde veio cada afirmação, o que você decidiu e o que foi só proposta da IA.
 
 ## O que ele faz
 
@@ -23,7 +23,7 @@ Você pede em linguagem natural; o assistente escolhe a skill. Também dá para 
 | `revisao` | Recebeu um parecer e quer aplicar as alterações que autorizou, com conferência da versão resultante. |
 | `formatacao-abnt` | Precisa do Word no padrão da ENFAM e da ABNT. |
 | `enfam-organizar` | É aluno da ENFAM e quer todo o material das disciplinas organizado. Entra no ambiente virtual com a sua sessão, baixa planos, slides e textos de cada matéria, busca as leituras citadas no plano de aulas e escreve o guia da disciplina. |
-| `passagens-enfam` | É aluno da ENFAM e quer pesquisar voos e preencher os formulários de passagens e diárias. O envio é sempre seu. |
+| `passagens-enfam` | É aluno da ENFAM e quer pesquisar voos, preencher formulários de passagens e diárias ou preparar pedidos de restituição de deslocamento em veículo próprio. O envio é sempre seu. |
 
 ## O que ele garante
 
@@ -114,7 +114,7 @@ O plugin separa três coisas:
 
 ## Modelos e delegação
 
-O trabalho tem três papéis. O redator é a conversa principal, que redige e revisa. O advisor é consultado só quando o redator não resolve pelas fontes uma dúvida técnica que muda o resultado; ele lê, não altera arquivo e devolve um parecer. O mecânico faz volume verificável, como normalizar bibliografia. Escolha que é sua vai a você, nunca ao advisor.
+O trabalho tem três papéis. O redator é a conversa principal, que redige e revisa. O advisor é consultado só quando o redator não resolve pelas fontes uma dúvida técnica que muda o resultado; ele lê, não altera arquivo e devolve um parecer. O mecânico faz volume verificável, como normalizar bibliografia. Decisões autorais ficam sempre com você.
 
 | Assistente | Redator | Advisor | Mecânico | Prosa final |
 |---|---|---|---|---|
