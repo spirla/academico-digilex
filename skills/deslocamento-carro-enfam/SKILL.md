@@ -1,5 +1,5 @@
 ---
-name: restituicao-enfam
+name: deslocamento-carro-enfam
 description: Prepara pedidos de restituição de deslocamento terrestre em veículo próprio para atividades da ENFAM (IN Enfam n. 4/2025, art. 7º), organiza comprovantes de pedágio e combustível em PDF único e redige o requerimento em prosa corrida.
 ---
 

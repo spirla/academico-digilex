@@ -163,11 +163,11 @@
       "skills/passagens-enfam/SKILL.md",
       "skills/passagens-enfam/agents/openai.yaml"
     ],
-    "restituicao-enfam": [
-      "skills/restituicao-enfam/SKILL.md",
-      "skills/restituicao-enfam/agents/openai.yaml",
-      "skills/restituicao-enfam/references/template-restituicao-veiculo-proprio.md",
-      "skills/restituicao-enfam/scripts/gerar_pdf_restituicao.py"
+    "deslocamento-carro-enfam": [
+      "skills/deslocamento-carro-enfam/SKILL.md",
+      "skills/deslocamento-carro-enfam/agents/openai.yaml",
+      "skills/deslocamento-carro-enfam/references/template-restituicao-veiculo-proprio.md",
+      "skills/deslocamento-carro-enfam/scripts/gerar_pdf_restituicao.py"
     ],
     "configurar-academico": [
       "skills/configurar-academico/SKILL.md",
