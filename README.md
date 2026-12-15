@@ -119,7 +119,7 @@ O trabalho tem três papéis. O redator é a conversa principal, que redige e re
 | Assistente | Redator | Advisor | Mecânico | Prosa final |
 |---|---|---|---|---|
 | Claude Code | Opus 5.5 medium | Opus 5.5 high | Haiku 5.5 high | Opus 5.5 low |
-| Codex | GPT-6 Astra medium | GPT-6.2 Astra high | GPT-6.1 Terra medium | GPT-6.1 Sol medium |
+| Codex | GPT-6 Astra medium | GPT-6.3 Astra high | GPT-6.1 Terra medium | GPT-6.1 Sol medium |
 | Antigravity | Gemini 4 Hydrogen medium | Gemini 4 Neon medium | Gemini 4 Hydrogen low | Gemini 4 Hydrogen low |
 | Cursor | modelo da conversa | a dúvida vai a você | não há | modelo da conversa |
 

@@ -13,7 +13,7 @@ Atualize pelo instalador, a partir da fonte. Instalação não recarrega automat
 | Papel | Modelo | Como acionar |
 |---|---|---|
 | Redator | GPT-6 Astra medium | Conversa principal. |
-| Advisor | GPT-6.2 Astra high | Papel `academico-advisor`, `sandbox_mode = "read-only"`. |
+| Advisor | GPT-6.3 Astra high | Papel `academico-advisor`, `sandbox_mode = "read-only"`. |
 | Mecânico | GPT-6.1 Terra medium | Papel `academico-mecanico`. |
 | Prosa final | GPT-6.1 Sol medium | Papel `revisor-de-prosa`, da skill `humanizer`. |
 
