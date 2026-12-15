@@ -23,7 +23,8 @@ Você pede em linguagem natural; o assistente escolhe a skill. Também dá para 
 | `revisao` | Recebeu um parecer e quer aplicar as alterações que autorizou, com conferência da versão resultante. |
 | `formatacao-abnt` | Precisa do Word no padrão da ENFAM e da ABNT. |
 | `enfam-organizar` | É aluno da ENFAM e quer todo o material das disciplinas organizado. Entra no ambiente virtual com a sua sessão, baixa planos, slides e textos de cada matéria, busca as leituras citadas no plano de aulas e escreve o guia da disciplina. |
-| `passagens-enfam` | É aluno da ENFAM e quer pesquisar voos, preencher formulários de passagens e diárias ou preparar pedidos de restituição de deslocamento em veículo próprio. O envio é sempre seu. |
+| `passagens-enfam` | É aluno da ENFAM e quer pesquisar voos e preencher os formulários de passagens e diárias. O envio é sempre seu. |
+| `restituicao-enfam` | É aluno da ENFAM e quer pedir restituição de deslocamento em veículo próprio (IN Enfam n. 4/2025). Organiza pedágios e cupons de combustível em PDF único e redige o requerimento. |
 
 ## O que ele garante
 

@@ -161,9 +161,13 @@
     ],
     "passagens-enfam": [
       "skills/passagens-enfam/SKILL.md",
-      "skills/passagens-enfam/agents/openai.yaml",
-      "skills/passagens-enfam/references/template-restituicao-veiculo-proprio.md",
-      "skills/passagens-enfam/scripts/gerar_pdf_restituicao.py"
+      "skills/passagens-enfam/agents/openai.yaml"
+    ],
+    "restituicao-enfam": [
+      "skills/restituicao-enfam/SKILL.md",
+      "skills/restituicao-enfam/agents/openai.yaml",
+      "skills/restituicao-enfam/references/template-restituicao-veiculo-proprio.md",
+      "skills/restituicao-enfam/scripts/gerar_pdf_restituicao.py"
     ],
     "configurar-academico": [
       "skills/configurar-academico/SKILL.md",

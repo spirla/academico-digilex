@@ -1,0 +1,4 @@
+interface:
+  display_name: "Restituição ENFAM"
+  short_description: "Organiza comprovantes em PDF e redige pedido de restituição em veículo próprio"
+  default_prompt: "Use $restituicao-enfam para organizar os comprovantes em PDF e redigir o pedido de restituição de deslocamento em veículo próprio."

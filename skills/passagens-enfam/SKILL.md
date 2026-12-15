@@ -25,12 +25,3 @@ Para cada voo, use:
 O mês de `DDMMMYY` usa a abreviação internacional do mês. Havendo conexões, indique todos os segmentos e a espera. No chat, acrescente cidades/UF, duração, mudança de dia e fuso quando houver. Assento, portão, localizador e bilhete só entram se já existirem e estiverem confirmados.
 
 Na justificativa terrestre, descreva origem/destino, quilômetros por sentido, soma e pedido de indenização quando autorizado. A razão para escolher o aeroporto deve corresponder à pesquisa ou estar atribuída à declaração do pesquisador. Distância e menor tarifa de uma viagem anterior não comprovam a atual; não afirmar concessão da indenização.
-
-## Restituição de deslocamento em veículo próprio (IN Enfam n. 4/2025, art. 7º)
-
-Quando o pesquisador solicitar prestação de contas ou pedido de ressarcimento de deslocamento terrestre em veículo próprio (pedágios e combustível), execute esta rotina sem incluir dados pessoais no plugin (leia tudo do cadastro privado em `cadastro-passagens-enfam.md` e da agenda do curso no vault):
-
-1. **Leia o cadastro privado e a agenda.** Extraia identificação, CPF, banco, agência, conta, cargo/órgão, tag de pedágio e rota habitual de `cadastro-passagens-enfam.md`; extraia as datas das aulas presenciais da agenda da disciplina no vault.
-2. **Processe e classifique os comprovantes.** Se houver imagens `.heic`/`.heif`, converta para `.jpg` para inspeção visual. Classifique cada comprovante por disciplina/viagem, separando extratos de pedágio (identificando praças, datas, sentidos e eventuais estornos) e cupons fiscais de combustível (excluindo itens não combustíveis do somatório).
-3. **Gere o PDF organizado.** Monte um manifesto JSON por viagem e execute `scripts/gerar_pdf_restituicao.py --manifest <manifest.json>`. O script gera folha de rosto com quadros-resumo, extratos de pedágio lado a lado e cupons fiscais rotacionados na vertical. Salve o PDF na pasta de produção indicada pelas regras do projeto (fora do plugin e do vault de consulta).
-4. **Redija o pedido em prosa corrida.** Preencha [references/template-restituicao-veiculo-proprio.md](references/template-restituicao-veiculo-proprio.md) com os dados do cadastro privado, datas do deslocamento, quilometragem de referência ou informada, base de cálculo do art. 7º, § 1º, da IN Enfam n. 4/2025 (quilometragem × média gasolina comum ÷ 10 km/litro + pedágios comprovados), total de pedágios e menção a pedido prévio no formulário de passagens e diárias, quando aplicável.
