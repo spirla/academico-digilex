@@ -42,20 +42,20 @@ def test_correcao_da_unidade_exige_encerramento_inclusive_pelo_principal():
     reserve_op("worker", "unit")
     ledger_api.expire(record, request_id="proof")
     with pytest.raises(ValueError, match="encerramento conclusivo"):
-        reserve_op("main-fix", "unit", kind="main-correction", role="main", model="gpt-6-astra", agent_id=None, attempt="correction")
+        reserve_op("main-fix", "unit", kind="main-correction", role="main", model="gpt-6.3-astra", agent_id=None, attempt="correction")
     with pytest.raises(ValueError, match="encerramento conclusivo"):
         reserve_op("other-worker", "unit", attempt="correction")
     ledger_api.reconcile(record, request_id="proof", operation_id="worker", outcome="completed", reason="encerramento confirmado")
-    reserve_op("main-fix", "unit", kind="main-correction", role="main", model="gpt-6-astra", agent_id=None, attempt="correction")
+    reserve_op("main-fix", "unit", kind="main-correction", role="main", model="gpt-6.3-astra", agent_id=None, attempt="correction")
 
 
 def test_revisao_rejeita_identidade_e_sessao_produtora():
     record, reserve_op = review_fixture()
-    reserve_op("worker", "production", model="gpt-6-astra")
+    reserve_op("worker", "production", model="gpt-6.3-astra")
     ledger_api.settle(record, request_id="proof", operation_id="worker", outcome="completed", reason="fixture", session_id="same-session")
     with pytest.raises(ValueError, match="independentes"):
-        reserve_op("review-reused", "review", kind="dispatch", role="review", model="gpt-6-astra", agent_id="worker", review_phase="review")
-    reserve_op("reviewer", "review", role="review", model="gpt-6-astra", review_phase="review")
+        reserve_op("review-reused", "review", kind="dispatch", role="review", model="gpt-6.3-astra", agent_id="worker", review_phase="review")
+    reserve_op("reviewer", "review", role="review", model="gpt-6.3-astra", review_phase="review")
     with pytest.raises(ValueError, match="independentes"):
         ledger_api.settle(record, request_id="proof", operation_id="reviewer", outcome="completed", reason="fixture", session_id="same-session")
     ledger_api.settle(record, request_id="proof", operation_id="reviewer", outcome="completed", reason="fixture", session_id="independent-session")
@@ -116,7 +116,7 @@ def reserve(
     *,
     kind: str = "create",
     role: str = "worker",
-    model: str = "gpt-6-astra",
+    model: str = "gpt-6.3-astra",
     effort: str = "high",
     attempt: str = "initial",
     extra: tuple[str, ...] = (),
@@ -195,7 +195,7 @@ def test_matriz_usa_modelo_do_host_em_high_e_low_e_exige_piloto_ou_classe_aprova
     assert "fora da matriz" in rejected["modelo-retirado"].stderr
     retired_role = reserve(workspace, study, request, "op-max", "u-max", role="max", effort="max")
     assert retired_role.returncode == 2
-    for model in ("gpt-6-astra", "claude-opus-5-5"):
+    for model in ("gpt-6.3-astra", "claude-opus-5-5"):
         approved = reserve(workspace, study, request, f"op-ok-{model}", f"u-ok-{model}", role="mechanical", model=model, effort="low", extra=klass)
         assert approved.returncode == 0, approved.stderr
     assert show(workspace, study, request)["counters"]["creations"] == 2
@@ -280,7 +280,7 @@ def test_reserva_atomica_limita_dois_ativos_e_expira_sem_reembolsar_criacao(tmp_
             sys.executable, "-m", "academic_research", "orchestration-reserve",
             "--workspace", str(workspace), "--study", study, "--request", request,
             "--operation-id", f"race-{index}", "--kind", "create", "--unit", f"race-unit-{index}",
-            "--role", "worker", "--model", "gpt-6-astra", "--effort", "high",
+            "--role", "worker", "--model", "gpt-6.3-astra", "--effort", "high",
             "--input-hash", INPUT_HASH, "--delivery", "Entrega concorrente",
             "--agent-id", f"race-agent-{index}", "--ttl-seconds", "0",
         ])
@@ -330,11 +330,11 @@ def test_revisao_e_observacao_de_transporte_sao_idempotentes_e_exatas(tmp_path: 
     workspace, study, request = prepared(tmp_path, review=True)
     review = reserve(
         workspace, study, request, "review-1", "review-unit", role="review",
-        model="gpt-6-astra", effort="high", extra=("--review-phase", "review"),
+        model="gpt-6.3-astra", effort="high", extra=("--review-phase", "review"),
     )
     repeated = reserve(
         workspace, study, request, "review-1", "review-unit", role="review",
-        model="gpt-6-astra", effort="high", extra=("--review-phase", "review"),
+        model="gpt-6.3-astra", effort="high", extra=("--review-phase", "review"),
     )
     assert review.returncode == repeated.returncode == 0
     assert json.loads(review.stdout)["reservation"] == json.loads(repeated.stdout)["reservation"]
@@ -349,14 +349,14 @@ def test_revisao_e_observacao_de_transporte_sao_idempotentes_e_exatas(tmp_path: 
         "orchestration-settle", "--workspace", str(workspace), "--study", study,
         "--request", request, "--operation-id", "review-1", "--outcome", "started",
         "--reason", "recibo observado", "--transport-status", "observed",
-        "--observed-model", "gpt-6-astra", "--observed-effort", "high",
+        "--observed-model", "gpt-6.3-astra", "--observed-effort", "high",
         "--session-id", "sessao-revisora",
     )
     assert divergent.returncode == 2
     assert "substituição silenciosa" in divergent.stderr
     assert exact.returncode == 0, exact.stderr
     transport = json.loads(exact.stdout)["operation"]["settlement"]["transport"]
-    assert transport["observed"] == {"model": "gpt-6-astra", "effort": "high"}
+    assert transport["observed"] == {"model": "gpt-6.3-astra", "effort": "high"}
     assert transport["session_id"] == "sessao-revisora"
 
 
@@ -364,7 +364,7 @@ def test_revisor_sem_prazo_nao_expira_e_admite_conclusao_e_cancelamento(tmp_path
     workspace, study, request = prepared(tmp_path, review=True)
     review = reserve(
         workspace, study, request, "review-no-deadline", "review-unit", role="review",
-        model="gpt-6-astra", effort="high", extra=("--review-phase", "review"),
+        model="gpt-6.3-astra", effort="high", extra=("--review-phase", "review"),
     )
     assert review.returncode == 0, review.stderr
     reservation = json.loads(review.stdout)["reservation"]
@@ -384,7 +384,7 @@ def test_revisor_sem_prazo_nao_expira_e_admite_conclusao_e_cancelamento(tmp_path
 
     recheck = reserve(
         workspace, study, request, "recheck-no-deadline", "recheck-unit", role="review",
-        model="gpt-6-astra", effort="high", extra=("--review-phase", "recheck"),
+        model="gpt-6.3-astra", effort="high", extra=("--review-phase", "recheck"),
     )
     assert recheck.returncode == 0, recheck.stderr
     cancelled = settle(workspace, study, request, "recheck-no-deadline", "cancelled")
@@ -412,7 +412,7 @@ def test_papel_ordinario_preserva_ttl_padrao_e_revisor_legado_preserva_expiracao
         "legacy-review",
         "legacy-review-unit",
         role="review",
-        model="gpt-6-astra",
+        model="gpt-6.3-astra",
         review_phase="review",
         ttl_seconds=60,
     )
@@ -421,7 +421,7 @@ def test_papel_ordinario_preserva_ttl_padrao_e_revisor_legado_preserva_expiracao
         "legacy-review",
         "legacy-review-unit",
         role="review",
-        model="gpt-6-astra",
+        model="gpt-6.3-astra",
         review_phase="review",
         ttl_seconds=None,
     )
@@ -445,7 +445,7 @@ def test_escritor_concorrente_nao_apaga_reserva_confirmada(tmp_path: Path) -> No
         sys.executable, "-m", "academic_research", "orchestration-reserve",
         "--workspace", str(workspace), "--study", study, "--request", request,
         "--operation-id", "race-reservation", "--kind", "create", "--unit", "race-reservation-unit",
-        "--role", "worker", "--model", "gpt-6-astra", "--effort", "high",
+        "--role", "worker", "--model", "gpt-6.3-astra", "--effort", "high",
         "--input-hash", INPUT_HASH, "--delivery", "Reserva concorrente",
         "--agent-id", "race-reservation-agent",
     ]

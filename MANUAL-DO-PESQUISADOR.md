@@ -134,7 +134,7 @@ Peça, por exemplo:
 
 Os registros guardam apenas eventos ocorridos: perguntas, respostas, posições, objeções, melhores respostas, dissensos e mudanças de entendimento. Uma síntese derivada não vira transcrição. Papéis representados dentro da mesma conversa são `papéis simulados`; somente sessões separadas, com contexto independente e recibo observável, podem ser apresentadas como independentes.
 
-O modelo do host conduz o trabalho em esforço alto — Opus 5.5 no Claude Code, GPT-6 Astra no Codex — e o mesmo modelo, em sessão independente e somente leitura, revisa, inclusive no roast acadêmico. Trabalho mecânico delegado roda em esforço baixo e só em classe aprovada ou piloto autorizado. Indisponibilidade de um transporte permanece indisponibilidade; não é preenchida por um papel fictício ou por troca silenciosa de modelo.
+O modelo do host conduz o trabalho em esforço alto — Opus 5.5 no Claude Code, GPT-6.3 Astra no Codex — e o mesmo modelo, em sessão independente e somente leitura, revisa, inclusive no roast acadêmico. Trabalho mecânico delegado roda em esforço baixo e só em classe aprovada ou piloto autorizado. Indisponibilidade de um transporte permanece indisponibilidade; não é preenchida por um papel fictício ou por troca silenciosa de modelo.
 
 ## Fazer o roast e decidir o que muda
 

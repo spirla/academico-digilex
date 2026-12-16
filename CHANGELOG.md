@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.6.2 — 2026-12-16
+
+- O Codex passa a usar o GPT-6.3 Astra na condução e na revisão pelo modelo do host e no perfil de redação. A skill de discussão acompanha essa escolha.
+
 ## 3.6.1 — 2026-12-15
 
 - Nova skill `deslocamento-carro-enfam`: rotina automatizada e template para pedidos de ressarcimento de deslocamento em veículo próprio (IN Enfam n. 4/2025, art. 7º), com o script `scripts/gerar_pdf_restituicao.py` (conversão de HEIC, rotação vertical dos cupons, quadros-resumo e PDF único por viagem) e o modelo em `references/template-restituicao-veiculo-proprio.md`, mantendo os dados pessoais fora do plugin.

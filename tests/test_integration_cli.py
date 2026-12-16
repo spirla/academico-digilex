@@ -124,7 +124,7 @@ def integrated_manifest(root: Path) -> Path:
         "observations": {
             "models": [
                 {
-                    "name": "gpt-6-astra/high",
+                    "name": "gpt-6.3-astra/high",
                     "status": "synthetic_fixture_not_executed",
                     "limit": "Nenhuma sessão de modelo foi invocada.",
                 }

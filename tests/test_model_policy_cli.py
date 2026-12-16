@@ -11,7 +11,7 @@ from typing import Any
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DECISION_TEXT = (
     "DECISÃO SINTÉTICA: condução por Claude Opus 5 com esforço xhigh; revisão "
-    "independente e somente leitura por GPT 6 Astra com esforço xhigh."
+    "independente e somente leitura por GPT 6.3 Astra com esforço xhigh."
 )
 CORE_LENSES = (
     "question_conclusion_alignment",
@@ -57,7 +57,7 @@ def declare(
     study_id: str,
     *,
     conductor: tuple[str, str] = ("claude-opus-5", "xhigh"),
-    reviewer: tuple[str, str] = ("gpt-6-astra", "xhigh"),
+    reviewer: tuple[str, str] = ("gpt-6.3-astra", "xhigh"),
     text: str = DECISION_TEXT,
 ) -> subprocess.CompletedProcess[str]:
     return run(
@@ -167,8 +167,8 @@ def test_decisao_do_pesquisador_registra_politica_no_estudo(tmp_path: Path) -> N
     scope = record_path.parent / "escopo.md"
     default_scope = scope.read_text(encoding="utf-8")
     assert "## Política de modelos" in default_scope
-    assert "Condução: `modelo do host (gpt-6-astra no Codex, claude-opus-5-5 no Claude Code)/high`" in default_scope
-    assert "somente leitura: `modelo do host (gpt-6-astra no Codex, claude-opus-5-5 no Claude Code)/high`" in default_scope
+    assert "Condução: `modelo do host (gpt-6.3-astra no Codex, claude-opus-5-5 no Claude Code)/high`" in default_scope
+    assert "somente leitura: `modelo do host (gpt-6.3-astra no Codex, claude-opus-5-5 no Claude Code)/high`" in default_scope
     assert "gpt-5.6-sol" not in default_scope
     assert "padrão do plugin; nenhuma decisão registrada" in default_scope
 
@@ -182,7 +182,7 @@ def test_decisao_do_pesquisador_registra_politica_no_estudo(tmp_path: Path) -> N
     assert decision["text"] == DECISION_TEXT
     assert decision["policy"] == {
         "conductor": {"model": "claude-opus-5", "effort": "xhigh"},
-        "reviewer": {"model": "gpt-6-astra", "effort": "xhigh"},
+        "reviewer": {"model": "gpt-6.3-astra", "effort": "xhigh"},
     }
     assert json.loads(declared.stdout)["model_policy"] == {
         **decision["policy"],
@@ -194,7 +194,7 @@ def test_decisao_do_pesquisador_registra_politica_no_estudo(tmp_path: Path) -> N
     }
     declared_scope = scope.read_text(encoding="utf-8")
     assert "`claude-opus-5/xhigh`" in declared_scope
-    assert "`gpt-6-astra/xhigh`" in declared_scope
+    assert "`gpt-6.3-astra/xhigh`" in declared_scope
     assert f"decisão do pesquisador `{decision['id']}`" in declared_scope
     assert f"> {DECISION_TEXT}" in declared_scope
 
@@ -204,7 +204,7 @@ def test_politica_invalida_nao_altera_o_estudo(tmp_path: Path) -> None:
     study_id, record_path = open_study(workspace)
     before = record_path.read_bytes()
 
-    malformed = declare(workspace, study_id, reviewer=("gpt-6-astra", "X HIGH"))
+    malformed = declare(workspace, study_id, reviewer=("gpt-6.3-astra", "X HIGH"))
     blank = declare(workspace, study_id, text="   ")
 
     assert malformed.returncode == 2
@@ -259,7 +259,7 @@ def test_perfil_academico_opt_in_usa_modelo_do_host_em_high_e_low(
     policy = json.loads(activated.stdout)["model_policy"]
     host = {"model": "modelo-do-host", "effort": "high"}
     assert policy["profile_id"] == "academico-intelectual-v2"
-    assert policy["host_models"] == {"codex": "gpt-6-astra", "claude-code": "claude-opus-5-5"}
+    assert policy["host_models"] == {"codex": "gpt-6.3-astra", "claude-code": "claude-opus-5-5"}
     assert policy["conductor"] == host
     assert policy["reviewer"] == host
     assert policy["roles"] == {
@@ -358,7 +358,7 @@ def test_perfil_e_campos_legados_sao_mutuamente_exclusivos(tmp_path: Path) -> No
         "--profile",
         "academico-intelectual-v2",
         "--conductor-model",
-        "gpt-6-astra",
+        "gpt-6.3-astra",
     )
 
     assert result.returncode == 2
@@ -376,7 +376,7 @@ def test_discussao_segue_politica_declarada_sem_substituto_silencioso(
         tmp_path,
         "aceita",
         conductor_actor(tmp_path, "claude-opus-5", "xhigh"),
-        [independent(tmp_path, "gpt-6-astra", "xhigh")],
+        [independent(tmp_path, "gpt-6.3-astra", "xhigh")],
     )
     accepted, session = open_discussion(
         tmp_path, record_path, accepted_execution, "aceita"
@@ -390,7 +390,7 @@ def test_discussao_segue_politica_declarada_sem_substituto_silencioso(
         "effort": "xhigh",
     }
     assert state["model_policy"]["reviewer"] == {
-        "model": "gpt-6-astra",
+        "model": "gpt-6.3-astra",
         "effort": "xhigh",
     }
     assert state["model_policy"]["source"]["kind"] == "researcher_decision"
@@ -400,27 +400,27 @@ def test_discussao_segue_politica_declarada_sem_substituto_silencioso(
     rejections = {
         "padrao-anterior": (
             conductor_actor(tmp_path, "gpt-5.6-sol", "high"),
-            [independent(tmp_path, "gpt-6-astra", "xhigh")],
+            [independent(tmp_path, "gpt-6.3-astra", "xhigh")],
             "claude-opus-5/xhigh",
         ),
         "esforco-divergente": (
             opus,
-            [independent(tmp_path, "gpt-6-astra", "high")],
-            "gpt-6-astra/xhigh",
+            [independent(tmp_path, "gpt-6.3-astra", "high")],
+            "gpt-6.3-astra/xhigh",
         ),
         "escrita": (
             opus,
-            [independent(tmp_path, "gpt-6-astra", "xhigh", read_only=False)],
+            [independent(tmp_path, "gpt-6.3-astra", "xhigh", read_only=False)],
             "somente leitura",
         ),
         "sessao-repetida": (
             conductor_actor(tmp_path, "claude-opus-5", "xhigh", session="sessao-unica"),
-            [independent(tmp_path, "gpt-6-astra", "xhigh", session="sessao-unica")],
+            [independent(tmp_path, "gpt-6.3-astra", "xhigh", session="sessao-unica")],
             "repetir session_id",
         ),
         "sem-recibo": (
             opus,
-            [independent(tmp_path, "gpt-6-astra", "xhigh", with_receipt=False)],
+            [independent(tmp_path, "gpt-6.3-astra", "xhigh", with_receipt=False)],
             "exige evidência",
         ),
         "substituto-indisponivel": (
@@ -430,7 +430,7 @@ def test_discussao_segue_politica_declarada_sem_substituto_silencioso(
                     tmp_path, "claude-opus-5", "xhigh", transport="unavailable"
                 )
             ],
-            "gpt-6-astra/xhigh",
+            "gpt-6.3-astra/xhigh",
         ),
         "papel-simulado-com-modelo": (
             opus,
@@ -440,7 +440,7 @@ def test_discussao_segue_politica_declarada_sem_substituto_silencioso(
                     "label": "Papel simulado",
                     "role": "questioner",
                     "context_kind": "simulated_role",
-                    "model": "gpt-6-astra",
+                    "model": "gpt-6.3-astra",
                     "effort": "xhigh",
                     "session_id": None,
                     "read_only": True,
@@ -462,7 +462,7 @@ def test_discussao_segue_politica_declarada_sem_substituto_silencioso(
         tmp_path,
         "indisponivel",
         opus,
-        [independent(tmp_path, "gpt-6-astra", "xhigh", transport="unavailable")],
+        [independent(tmp_path, "gpt-6.3-astra", "xhigh", transport="unavailable")],
     )
     unavailable, unavailable_session = open_discussion(
         tmp_path, record_path, unavailable_execution, "indisponivel"
@@ -503,7 +503,7 @@ def test_sem_decisao_usa_modelo_do_host_em_high(tmp_path: Path) -> None:
     _, record_path = open_study(tmp_path / "workspace")
     for name, conductor_model, reviewer_model in (
         ("padrao-claude", "claude-opus-5-5", "claude-opus-5-5"),
-        ("padrao-codex", "gpt-6-astra", "gpt-6-astra"),
+        ("padrao-codex", "gpt-6.3-astra", "gpt-6.3-astra"),
     ):
         execution = execution_file(
             tmp_path,
@@ -521,7 +521,7 @@ def test_sem_decisao_usa_modelo_do_host_em_high(tmp_path: Path) -> None:
     for name, conductor, reviewer in (
         ("padrao-anterior-sol", ("gpt-5.6-sol", "high"), ("gpt-6-astra", "high")),
         ("esforco-baixo", ("claude-opus-5-5", "low"), ("claude-opus-5-5", "high")),
-        ("revisor-baixo", ("gpt-6-astra", "high"), ("gpt-6-astra", "low")),
+        ("revisor-baixo", ("gpt-6.3-astra", "high"), ("gpt-6.3-astra", "low")),
     ):
         execution = execution_file(
             tmp_path,
@@ -545,7 +545,7 @@ def test_politica_da_discussao_fica_presa_ao_snapshot_de_abertura(
         tmp_path,
         "abertura",
         conductor_actor(tmp_path, "claude-opus-5", "xhigh"),
-        [independent(tmp_path, "gpt-6-astra", "xhigh")],
+        [independent(tmp_path, "gpt-6.3-astra", "xhigh")],
     )
     opened, session = open_discussion(tmp_path, record_path, execution, "abertura")
     assert opened.returncode == 0, opened.stderr
@@ -554,7 +554,7 @@ def test_politica_da_discussao_fica_presa_ao_snapshot_de_abertura(
         workspace,
         study_id,
         conductor=("gpt-5.6-sol", "high"),
-        reviewer=("gpt-6-astra", "high"),
+        reviewer=("gpt-6.3-astra", "high"),
         text="DECISÃO SINTÉTICA POSTERIOR: voltar ao padrão.",
     )
     assert changed.returncode == 0, changed.stderr
@@ -578,8 +578,8 @@ def test_discussao_aberta_sob_padrao_anterior_continua_retomavel(tmp_path: Path)
     execution = execution_file(
         tmp_path,
         "host",
-        conductor_actor(tmp_path, "gpt-6-astra", "high"),
-        [independent(tmp_path, "gpt-6-astra", "high")],
+        conductor_actor(tmp_path, "gpt-6.3-astra", "high"),
+        [independent(tmp_path, "gpt-6.3-astra", "high")],
     )
     opened, session = open_discussion(tmp_path, record_path, execution, "host")
     assert opened.returncode == 0, opened.stderr
@@ -714,7 +714,7 @@ def test_roast_fixa_politica_do_estudo_e_recusa_divergencia(tmp_path: Path) -> N
     )
 
     assert packet["review_policy"] == {
-        "model": "gpt-6-astra",
+        "model": "gpt-6.3-astra",
         "effort": "xhigh",
         "independent_context": True,
         "access": "read_only",
@@ -731,32 +731,32 @@ def test_roast_fixa_politica_do_estudo_e_recusa_divergencia(tmp_path: Path) -> N
     accepted, _ = record_roast(
         tmp_path,
         packet_file,
-        roast_report(packet, declared_review("gpt-6-astra", "xhigh"), synthetic=False),
+        roast_report(packet, declared_review("gpt-6.3-astra", "xhigh"), synthetic=False),
         "aceito",
     )
     assert accepted.returncode == 0, accepted.stderr
     markdown = Path(json.loads(accepted.stdout)["report_path"]).read_text(
         encoding="utf-8"
     )
-    assert "`gpt-6-astra/xhigh`" in markdown
+    assert "`gpt-6.3-astra/xhigh`" in markdown
     assert f"decisão do pesquisador `{decision['id']}`" in markdown
 
     divergent, divergent_destination = record_roast(
         tmp_path,
         packet_file,
-        roast_report(packet, declared_review("gpt-6-astra", "high"), synthetic=False),
+        roast_report(packet, declared_review("gpt-6.3-astra", "high"), synthetic=False),
         "divergente",
     )
     assert divergent.returncode == 2
-    assert "gpt-6-astra/xhigh" in divergent.stderr
+    assert "gpt-6.3-astra/xhigh" in divergent.stderr
     assert not divergent_destination.exists()
 
     # Uma decisão posterior do estudo não reescreve o pacote já fixado.
-    assert declare(workspace, study_id, reviewer=("gpt-6-astra", "high")).returncode == 0
+    assert declare(workspace, study_id, reviewer=("gpt-6.3-astra", "high")).returncode == 0
     later, _ = record_roast(
         tmp_path,
         packet_file,
-        roast_report(packet, declared_review("gpt-6-astra", "xhigh"), synthetic=False),
+        roast_report(packet, declared_review("gpt-6.3-astra", "xhigh"), synthetic=False),
         "posterior",
     )
     assert later.returncode == 0, later.stderr
@@ -768,7 +768,7 @@ def test_roast_fixa_politica_do_estudo_e_recusa_divergencia(tmp_path: Path) -> N
     altered, altered_destination = record_roast(
         tmp_path,
         tampered_file,
-        roast_report(packet, declared_review("gpt-6-astra", "high"), synthetic=False),
+        roast_report(packet, declared_review("gpt-6.3-astra", "high"), synthetic=False),
         "adulterado",
     )
     assert altered.returncode == 2
@@ -788,7 +788,7 @@ def test_roast_sem_decisao_usa_modelo_do_host_e_pacote_anterior_fica_preso(
         "access": "read_only",
         "source": {"kind": "plugin_default"},
     }
-    for model in ("claude-opus-5-5", "gpt-6-astra"):
+    for model in ("claude-opus-5-5", "gpt-6.3-astra"):
         accepted, _ = record_roast(
             tmp_path,
             packet_file,
@@ -864,3 +864,17 @@ def test_modulos_continuam_executaveis_pelo_proprio_caminho(tmp_path: Path) -> N
             check=False,
         )
         assert result.returncode == 0, (module, result.stderr)
+
+
+def test_astra_anterior_so_no_snapshot_do_perfil_v2() -> None:
+    from academic_research import model_policy as mp
+
+    record = {"events": [{"kind": mp.DECISION_KIND, "actor": "pesquisador",
+                          "origin": "observed", "id": "teste", "text": "Perfil v2",
+                          "profile_id": mp.PROFILE_ID}]}
+    policy = mp.active_policy(record)
+    previous = {**policy, "host_models": {**policy["host_models"], "codex": "gpt-6-astra"}}
+    assert mp.fixed_at_snapshot(record, previous)
+    assert not mp.fixed_at_snapshot(record, {**previous, "controls": {}})
+    assert not mp.matches(policy["conductor"], "gpt-6-astra", "high")
+    assert mp.matches(policy["conductor"], "gpt-6.3-astra", "high")

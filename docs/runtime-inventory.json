@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "plugin_version": "3.6.1",
+  "plugin_version": "3.6.2",
   "inventory_state": "isolated_build_verified",
   "observed_on": "2026-10-16",
   "observed_git_head": "76cf8aa563f315d11b6cbabe258a632db1b4d128",
@@ -332,14 +332,15 @@
   "final_reconciliation": {
     "required": true,
     "status": "isolated_build_verified",
-    "plugin_version": "2.1.0",
-    "skills": 12,
+    "plugin_version": "3.6.2",
+    "skills": 15,
     "hashes_record": "distribution-receipt.json gerado por destino",
     "scope": "Conferência de composição e hashes locais; instalação verificada separadamente por host.",
     "listed_files": {
-      "codex": 119,
-      "claude": 118,
-      "antigravity": 116
+      "codex": 123,
+      "claude": 122,
+      "antigravity": 120,
+      "cursor": 120
     }
   },
   "observed_worktree_state": "model_route_1_2_0_before_commit",

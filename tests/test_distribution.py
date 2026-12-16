@@ -229,7 +229,7 @@ def test_versions_and_inventory_reconciliation_are_truthful(tmp_path: Path) -> N
     output = tmp_path / "reconciled-build"
     result = run_builder("--output-dir", str(output))
     assert result.returncode == 0, result.stderr
-    for target in ("codex", "claude", "antigravity"):
+    for target in ("codex", "claude", "antigravity", "cursor"):
         receipt = json.loads((output / target / PACKAGE_NAME / "distribution-receipt.json").read_text())
         assert receipt["file_count"] == inventory["final_reconciliation"]["listed_files"][target]
     assert inventory["writing_gates"]["operational_ruleset_version"] == "2.4.0"

@@ -15,7 +15,7 @@ IDENTIFIER = re.compile(r"^[a-z0-9][a-z0-9._-]{0,63}$")
 # papel; o modelo é o do host em que a operação roda. Nenhum host usa o modelo do outro
 # por substituição silenciosa.
 HOST_MODEL = "modelo-do-host"
-HOST_MODELS: dict[str, str] = {"codex": "gpt-6-astra", "claude-code": "claude-opus-5-5"}
+HOST_MODELS: dict[str, str] = {"codex": "gpt-6.3-astra", "claude-code": "claude-opus-5-5"}
 HOST_NAMES: dict[str, str] = {"codex": "Codex", "claude-code": "Claude Code"}
 
 PROFILE_ID = "academico-intelectual-v2"
@@ -230,4 +230,8 @@ def fixed_at_snapshot(record: dict[str, Any], stored: Any) -> bool:
     current = effective_policy(record)
     if stored == current:
         return True
+    # Apenas para conferir o perfil v2 gravado até a versão 3.6.1.
+    if current.get("profile_id") == PROFILE_ID:
+        previous = {**current, "host_models": {**HOST_MODELS, "codex": "gpt-6-astra"}}
+        return stored == previous
     return current.get("source") == {"kind": "plugin_default"} and stored == legacy_default_policy()

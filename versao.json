@@ -1,12 +1,13 @@
 {
   "titulo": "IA no trabalho judicial e acadêmico",
-  "versao": "2026.12.16.2",
+  "versao": "2026.12.16.3",
   "data": "2026-12-16",
   "arquivo": "ia-no-trabalho-judicial-e-academico.pdf",
   "paginas": 74,
   "novidades": [
-    "O capítulo 6 ocupa as páginas 31 a 41 e traz exemplos de declaração, orientação, defesa oral, fomento e avaliação pela CAPES.",
-    "Quatro casos comentados aplicam a Portaria CAPES n. 494/2026 à pesquisa sobre fraude bancária.",
-    "A apresentação do autor mantém o contato por e-mail."
+    "O capítulo 2 mostra como conferir a fidelidade e a completude de uma síntese.",
+    "O capítulo 7 explica os pesos do índice jurídico e como comparar modelos na mesma tarefa.",
+    "A parte prática recupera o modelo de declaração de uso de IA e atualiza os perfis de redação para GPT-6.3 Astra.",
+    "O capítulo 6 ocupa as páginas 31 a 41 e traz exemplos de declaração, orientação, defesa oral, fomento e avaliação pela CAPES."
   ]
 }

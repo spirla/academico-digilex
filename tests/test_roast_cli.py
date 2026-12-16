@@ -479,7 +479,7 @@ def test_roast_avulso_fixa_politica_da_sessao_sem_criar_estudo(tmp_path):
     assert policy["model"] == "gpt-6.1-sol" and policy["effort"] == "medium"
     assert validate_review_policy(policy) == policy
     assert not (tmp_path / "estudos").exists()
-    policy["model"] = "gpt-6-astra"
+    policy["model"] = "gpt-6.3-astra"
     try:
         validate_review_policy(policy)
     except ValueError:

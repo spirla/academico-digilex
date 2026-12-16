@@ -2319,7 +2319,7 @@ def create_integrated_manifest(
             "observations": {
                 "models": [
                     {
-                        "name": "gpt-6-astra/high",
+                        "name": "gpt-6.3-astra/high",
                         "status": "synthetic_fixture_not_executed",
                         "limit": "O parecer prova o contrato controlado, não uma sessão real de modelo.",
                     }

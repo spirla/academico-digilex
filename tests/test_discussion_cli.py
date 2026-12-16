@@ -364,7 +364,7 @@ def create_contrary_note(
 
 
 def unavailable_independent_execution(
-    path: Path, receipt: Path, *, model: str = "gpt-6-astra"
+    path: Path, receipt: Path, *, model: str = "gpt-6.3-astra"
 ) -> Path:
     receipt.write_text(
         json.dumps(
@@ -417,7 +417,7 @@ def observed_execution(
         "schema_version": 1,
         "synthetic": True,
         "conductor": {
-            "model": "gpt-6-astra",
+            "model": "gpt-6.3-astra",
             "effort": "high",
             "session_id": "conducao-sintetica-observada",
             "read_only": False,
@@ -658,7 +658,7 @@ def test_corpus_e_pesquisa_aberta_sao_distintos_e_indisponibilidade_nao_vira_fal
     participant = research_state["execution"]["participants"][0]
     assert research_state["evidence_scope"] == "open_research"
     assert research_state["empirical_status"] == "research_open_not_completed"
-    assert participant["model"] == "gpt-6-astra"
+    assert participant["model"] == "gpt-6.3-astra"
     assert participant["transport_status"] == "unavailable"
     assert participant["session_id"] is None
     assert participant["evidence"]["sha256"]
@@ -767,7 +767,7 @@ def test_execucao_observada_exige_recibo_e_sessoes_independentes_distintas(
                 "label": f"Revisor sintético {suffix}",
                 "role": "challenger",
                 "context_kind": "independent_context",
-                "model": "gpt-6-astra",
+                "model": "gpt-6.3-astra",
                 "effort": "high",
                 "session_id": repeated_session,
                 "read_only": True,
